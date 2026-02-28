@@ -1,18 +1,13 @@
 from flask import Flask
-import webbrowser
-from threading import Timer
-import os
 
 app = Flask(__name__)
 
 # HTML template function
 def render_page(title, content, links=None, projects=None, img_url=None):
-    # Links section (Home, About, Contact, etc.)
     links_html = ""
     if links:
         links_html = "<ul>" + "".join(f"<li>{link}</li>" for link in links) + "</ul>"
 
-    # Projects section
     projects_html = ""
     if projects:
         projects_html += '<div style="display:flex; flex-wrap:wrap; gap:15px;">'
@@ -27,7 +22,6 @@ def render_page(title, content, links=None, projects=None, img_url=None):
             '''
         projects_html += '</div>'
 
-    # Image section
     img_html = f'<img src="{img_url}" alt="{title}" style="max-width:300px; display:block; margin-bottom:20px;">' if img_url else ""
 
     return f"""
@@ -94,7 +88,6 @@ def render_page(title, content, links=None, projects=None, img_url=None):
     </html>
     """
 
-# Home page
 @app.route("/")
 def home():
     links = [
@@ -108,7 +101,6 @@ def home():
         img_url="/static/home.jpg"
     )
 
-# About page
 @app.route("/about")
 def about():
     links = ['<a href="/projects">Check my projects</a>']
@@ -119,7 +111,6 @@ def about():
         img_url="/static/about.jpg"
     )
 
-# Projects page
 @app.route("/projects")
 def projects():
     projects_list = [
@@ -133,11 +124,10 @@ def projects():
         projects=projects_list
     )
 
-# Contact page
 @app.route("/contact")
 def contact():
     links = [
- 	'<a href="https://mail.google.com/mail/?view=cm&fs=1&to=ggalgalo062@gmail.com" target="_blank">📧 Email Me</a>',
+        '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=ggalgalo062@gmail.com" target="_blank">📧 Email Me</a>',
         '<a href="tel:+251941546632">📞 Call Me</a>',
         '<a href="https://github.com/galgalogodana885-star" target="_blank">🐱 GitHub</a>'
     ]
@@ -146,8 +136,3 @@ def contact():
         "You can reach me using the links below or visit my GitHub profile for my projects:",
         links=links
     )
-
-if __name__ == "__main__":
-    if os.environ.get("WERKZEUG_RUN_MAIN") != "true":
-        Timer(1, lambda: webbrowser.open("http://127.0.0.1:5000")).start()
-    app.run(debug=True)
