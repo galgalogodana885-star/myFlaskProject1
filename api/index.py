@@ -1,6 +1,6 @@
 from flask import Flask
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='../static', static_url_path='/static')
 
 # HTML template function
 def render_page(title, content, links=None, projects=None, img_url=None):
@@ -136,3 +136,6 @@ def contact():
         "You can reach me using the links below or visit my GitHub profile for my projects:",
         links=links
     )
+
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=5000)
